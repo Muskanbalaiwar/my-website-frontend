@@ -5,7 +5,7 @@ export const saveData =async(pckt)=>{
     try{
 
     let token= localStorage.getItem("token")
-const data = await axios.post(`${process.env.REACT_APP_BASE_URL}/add-item` , pckt,{headers:{'Authorization':token}})
+const data = await axios.post(`${window.location.origin}/api/add-item` , pckt,{headers:{'Authorization':token}})
 
 return data.data}
 catch(err){
@@ -16,7 +16,7 @@ catch(err){
 export const getData = async() =>{
     try{
         let token = localStorage.getItem("token")
-        const data = await axios.get(`${process.env.REACT_APP_BASE_URL}/getAll-item` ,{headers:{'Authorization':token}})
+        const data = await axios.get(`${window.location.origin}/api/getAll-item` ,{headers:{'Authorization':token}})
         if(data.data){
             return data.data
         }
@@ -31,7 +31,7 @@ export const deleteData = async (pckt) => {
     try {
       let token = localStorage.getItem("token")
       
-      const data = await axios.delete(`${process.env.REACT_APP_BASE_URL}/remove-item`, {
+      const data = await axios.delete(`${window.location.origin}/api/remove-item`, {
         data: pckt, 
         headers: { 'Authorization': token } 
       });
@@ -52,7 +52,7 @@ export const deleteData = async (pckt) => {
     try{
 
     let token= localStorage.getItem("token")
-const data = await axios.put(`${process.env.REACT_APP_BASE_URL}/update-item/${id}` , pckt,{headers:{'Authorization':token}})
+const data = await axios.put(`${window.location.origin}/api/update-item/${id}` , pckt,{headers:{'Authorization':token}})
 
 return data.data}
 catch(err){
@@ -64,7 +64,7 @@ export const loginData =async(pckt)=>{
     try{
 
     
-const data = await axios.post(`${process.env.REACT_APP_BASE_URL}/login` , pckt)
+const data = await axios.post(`${window.location.origin}/api/login` , pckt)
 
 return data.data}
 catch(err){
@@ -76,7 +76,7 @@ export const signinData =async(pckt)=>{
     try{
 
     
-const data = await axios.post(`${process.env.REACT_APP_BASE_URL}/sign` , pckt)
+const data = await axios.post(`${window.location.origin}/api/sign` , pckt)
 
 return data.data}
 catch(err){
